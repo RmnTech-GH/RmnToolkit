@@ -1,0 +1,12 @@
+{
+  "name": "pdf-converter",
+  "version": "1.0.0",
+  "description": "MinerU를 사용하여 PDF 논문을 Markdown으로 변환하고 학술 논문에 최적화된 후처리를 수행하는 플러그인",
+  "author": {
+    "name": "Gunhee"
+  },
+  "dependencies": {
+    "python": ">=3.10,<3.14",
+    "mineru": ">=2.7.0"
+  }
+}

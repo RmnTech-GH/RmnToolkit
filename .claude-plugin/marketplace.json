@@ -1,0 +1,22 @@
+{
+  "name": "RmnToolkit",
+  "version": "1.0.0",
+  "description": "AI Agent 도구 모음 - 연구 및 업무 자동화를 위한 플러그인 마켓플레이스",
+  "author": {
+    "name": "Gunhee"
+  },
+  "plugins": [
+    {
+      "name": "pdf-converter",
+      "source": "./plugins/pdf-converter",
+      "description": "MinerU 기반 PDF 논문을 Markdown으로 변환하는 에이전트",
+      "version": "1.0.0",
+      "agents": [
+        "./agents/pdf-converter.md"
+      ],
+      "skills": [
+        "./skills"
+      ]
+    }
+  ]
+}
