@@ -17,6 +17,25 @@
       "skills": [
         "./skills"
       ]
+    },
+    {
+      "name": "hwpx-document-generator",
+      "source": "./plugins/hwpx-document-generator",
+      "description": "기존 HWPX 양식을 분석하고 동일 양식의 새 HWPX 문서를 생성/편집하는 범용 플러그인",
+      "version": "1.0.0",
+      "agents": [
+        "./agents/hwpx-template-analyzer.md",
+        "./agents/hwpx-doc-builder.md",
+        "./agents/hwpx-doc-editor.md"
+      ],
+      "commands": [
+        "./commands/hwpx-analyze.md",
+        "./commands/hwpx-create.md",
+        "./commands/hwpx-edit.md"
+      ],
+      "skills": [
+        "./skills"
+      ]
     }
   ]
 }
