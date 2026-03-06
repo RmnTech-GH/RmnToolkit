@@ -1,41 +1,42 @@
 {
-  "name": "RmnToolkit",
-  "version": "1.0.0",
-  "description": "AI Agent 도구 모음 - 연구 및 업무 자동화를 위한 플러그인 마켓플레이스",
-  "author": {
-    "name": "Gunhee"
+  "name": "rmn-toolkit",
+  "owner": {
+    "name": "Gunhee Lee",
+    "url": "https://github.com/gunhee-lee"
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "description": "연구 업무 자동화를 위한 개인 Claude Code 플러그인 마켓플레이스. HWPX 문서 생성/편집, PDF 변환 등."
   },
   "plugins": [
     {
-      "name": "pdf-converter",
-      "source": "./plugins/pdf-converter",
-      "description": "MinerU 기반 PDF 논문을 Markdown으로 변환하는 에이전트",
-      "version": "1.0.0",
-      "agents": [
-        "./agents/pdf-converter.md"
-      ],
-      "skills": [
-        "./skills"
-      ]
-    },
-    {
       "name": "hwpx-document-generator",
       "source": "./plugins/hwpx-document-generator",
-      "description": "기존 HWPX 양식을 분석하고 동일 양식의 새 HWPX 문서를 생성/편집하는 범용 플러그인",
+      "description": "HWPX(한글) 문서 생성, 편집, 템플릿 분석. validate.py/fix_namespaces.py 기반 무결성 검증 포함.",
       "version": "1.0.0",
+      "strict": true,
       "agents": [
-        "./agents/hwpx-template-analyzer.md",
         "./agents/hwpx-doc-builder.md",
-        "./agents/hwpx-doc-editor.md"
+        "./agents/hwpx-doc-editor.md",
+        "./agents/hwpx-template-analyzer.md"
       ],
       "commands": [
         "./commands/hwpx-analyze.md",
         "./commands/hwpx-create.md",
         "./commands/hwpx-edit.md"
       ],
-      "skills": [
-        "./skills"
-      ]
+      "skills": ["./skills"]
+    },
+    {
+      "name": "pdf-converter",
+      "source": "./plugins/pdf-converter",
+      "description": "PDF 파일 변환 도구. MinerU 기반 PDF → MD 변환 등.",
+      "version": "1.0.0",
+      "strict": true,
+      "agents": [
+        "./agents/pdf-converter.md"
+      ],
+      "skills": ["./skills"]
     }
   ]
 }

@@ -1,0 +1,284 @@
+{
+  "template_name": "국외출장계획서",
+  "source_file": "국외출장계획서(EAC 2025)_0730.hwpx",
+  "description": "KIMM 국외출장 계획서 양식 ([별지 2])",
+  "sections": [
+    {
+      "id": "cover",
+      "name": "표지",
+      "fields": [
+        {
+          "id": "submit_date",
+          "label": "제출일자",
+          "type": "date",
+          "example": "2025. 8. 1.",
+          "required": true
+        },
+        {
+          "id": "applicant_department",
+          "label": "소속",
+          "type": "text",
+          "example": "도시환경연구실",
+          "required": true
+        },
+        {
+          "id": "applicant_rank",
+          "label": "직급",
+          "type": "text",
+          "example": "선임연구원",
+          "required": true
+        },
+        {
+          "id": "applicant_name",
+          "label": "성명",
+          "type": "text",
+          "example": "이건희",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "section1_purpose",
+      "name": "1. 출장목적",
+      "fields": [
+        {
+          "id": "travelers",
+          "label": "출장자별 방문 목적 및 활동 요약",
+          "type": "array",
+          "required": true,
+          "items": {
+            "traveler_name": "출장자 성명",
+            "purpose_text": "방문 목적 및 활동 요약 (자유 텍스트)"
+          },
+          "example": [
+            {
+              "traveler_name": "이건희",
+              "purpose_text": "2025년 8월 31일부터 9월 5일까지 이탈리아 레체에서 개최되는 EAC 2025에 참석하여..."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section2_schedule",
+      "name": "2. 출장일정",
+      "fields": [
+        {
+          "id": "trip_period",
+          "label": "출장기간",
+          "type": "text",
+          "example": "2025. 8. 30.~ 2025. 9. 7. (7 박 9 일간)",
+          "required": true
+        },
+        {
+          "id": "trip_country",
+          "label": "출장국",
+          "type": "text",
+          "example": "이탈리아 레체",
+          "required": true
+        },
+        {
+          "id": "companions",
+          "label": "동행자",
+          "type": "text",
+          "example": "4 명 (신동호, 김영훈, 조채연/도시환경연구실, 우상희 선임연구원/모빌리티동력연구실)",
+          "required": true
+        },
+        {
+          "id": "daily_schedule",
+          "label": "출장일정표 (세부)",
+          "type": "table",
+          "required": true,
+          "columns": ["월일(요일)", "출발지", "도착지", "방문기관", "업무수행내용", "면담예정자(직위포함)"],
+          "example": [
+            {
+              "date": "8월30일(토)",
+              "departure": "인천",
+              "arrival": "로마",
+              "institution": "(이동)",
+              "activity": "인천→이탈리아 이동",
+              "contact_person": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section3_history",
+      "name": "3. 최근 3년간 국외출장 실적",
+      "fields": [
+        {
+          "id": "trip_history",
+          "label": "과거 출장 실적",
+          "type": "table",
+          "required": true,
+          "columns": ["출장기간", "출장국가 및 출장지역", "출장목적"],
+          "example": [
+            {
+              "period": "2023.04.07.-2023.04.16",
+              "country": "미국/샌프란시스코",
+              "purpose": "UC Berkely 연구실 방문 및 수행연구 교류\nMRS 2023 MRS spring meeting & exhibit 참석"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section4_activities",
+      "name": "4. 출장중 파악(수행)해야 할 내용",
+      "fields": [
+        {
+          "id": "activity_items",
+          "label": "파악/수행 내용",
+          "type": "array",
+          "required": true,
+          "items": {
+            "title": "활동 제목 (예: EAC 2025 참석 및 기술 동향 파악)",
+            "session_list": "주요 세션 목록 (선택)",
+            "daily_details": "날짜별 출장자별 세부 활동 내용"
+          }
+        }
+      ]
+    },
+    {
+      "id": "section5_budget",
+      "name": "5. 출장예산",
+      "fields": [
+        {
+          "id": "budget_account",
+          "label": "지급계정",
+          "type": "text",
+          "example": "MT7070",
+          "required": true
+        },
+        {
+          "id": "total_cost",
+          "label": "소요경비",
+          "type": "text",
+          "example": "5,345,730원",
+          "required": true
+        },
+        {
+          "id": "exchange_rate",
+          "label": "환율",
+          "type": "text",
+          "example": "1,395원/$",
+          "required": false
+        },
+        {
+          "id": "transportation_cost",
+          "label": "왕복교통비",
+          "type": "text",
+          "example": "2,687,400 원 (항공) (항공좌석 등급 : Economy) 258,000 원 (기차) (좌석 등급 : 2등급)",
+          "required": true
+        },
+        {
+          "id": "daily_allowance",
+          "label": "일비",
+          "type": "text",
+          "example": "376,650 원 ($30*9=$270)",
+          "required": true
+        },
+        {
+          "id": "meal_cost",
+          "label": "식비",
+          "type": "text",
+          "example": "685,875 원 ($59*9 - $59/3*2 = $491.7)",
+          "required": true
+        },
+        {
+          "id": "accommodation_cost",
+          "label": "숙박비",
+          "type": "text",
+          "example": "1,337,805원 ($137*7=$959)",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "section6_equipment",
+      "name": "6. 연구관련 반출 예정 전산장비 및 자료 현황",
+      "fields": [
+        {
+          "id": "equipment_list",
+          "label": "반출 장비 및 자료",
+          "type": "table",
+          "required": true,
+          "columns": ["구분", "해당란 체크", "반출 목적", "반출 자료내용"],
+          "example": [
+            {
+              "type": "노트북/테블릿PC",
+              "checked": "",
+              "purpose": "학회 포스터 세션 발표",
+              "content": "학회 발표용 연구결과"
+            },
+            {
+              "type": "인쇄물",
+              "checked": "√",
+              "purpose": "",
+              "content": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attachments",
+      "name": "첨부",
+      "fields": [
+        {
+          "id": "attachment_list",
+          "label": "첨부 목록",
+          "type": "array",
+          "required": false,
+          "example": [
+            "예실대비표(MT7070)",
+            "EAC 2025 안내문 1부",
+            "EAC 2025 발표 초록 1부",
+            "항공 Invoice 1부"
+          ]
+        }
+      ]
+    }
+  ],
+  "fixed_text": [
+    "[별지 2]",
+    "국외출장 계획서",
+    "신  청  자",
+    "소 속",
+    "직 급",
+    "성 명",
+    "국외출장계획서",
+    "1. 출장목적",
+    "○ 방문 목적 및 활동 요약",
+    "2. 출장일정",
+    "○ 출장기간 :",
+    "○ 출장국 :",
+    "○ 동행자 :",
+    "○ 출장일정(세부적으로)",
+    "월 일\n(요일)",
+    "출발지",
+    "도착지",
+    "방문기관",
+    "업무수행내용",
+    "면담예정자\n(직위포함)",
+    "3. 최근 3년간 국외출장 실적",
+    "출 장 기 간",
+    "출장국가 및 \n출장지역",
+    "출 장 목 적",
+    "4. 출장중 파악(수행)해야 할 내용",
+    "5. 출장예산",
+    "○ 지급계정 :",
+    "○ 소요경비 :",
+    "왕복교통비",
+    "일      비",
+    "식      비",
+    "숙  박  비",
+    "합  계",
+    "6. 연구관련 반출 예정 전산장비 및 자료 현황",
+    "구   분",
+    "※ 해당란 체크(√)",
+    "반출 목적",
+    "반출 자료내용\n(내장자료 또는 인쇄물 내용)"
+  ]
+}
